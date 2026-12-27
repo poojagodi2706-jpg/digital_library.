@@ -1,0 +1,6 @@
+{
+  "name": "BookBridge – Digital Public Library and Book Exchange",
+  "description": "A frontend-only digital public library and peer-to-peer book exchange featuring 100 books across 10 genres, digital reading mode, borrowing, renewals with library return dates, and role-based dashboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
