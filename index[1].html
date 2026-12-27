@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookBridge – Digital Public Library and Book Exchange</title>
+  <meta name="description" content="A frontend-only digital public library and peer-to-peer book exchange featuring 100 books across 10 genres, digital reading mode, borrowing, renewals with library return dates, and role-based dashboards." />
+  <meta property="og:title" content="BookBridge – Digital Public Library and Book Exchange" />
+  <meta property="og:description" content="Discover, Read, Share and Exchange Books across 100 curated titles in 10 genres." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Accessible Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =========================================================
+       PUBLIC VIEW: HOME, ABOUT, CATALOG PREVIEW, CONTACT
+  ========================================================== -->
+  <div id="public-shell" class="public-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#home" class="brand-mark" data-action="go-home" aria-label="BookBridge Home">
+          BookBridge
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#home" class="nav-link" data-nav="home">Home</a>
+          <a href="#catalog-preview" class="nav-link" data-nav="catalog">Catalog</a>
+          <a href="#genres-showcase" class="nav-link" data-nav="genres">Genres</a>
+          <a href="#about" class="nav-link" data-nav="about">About</a>
+          <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-primary btn-sm" data-action="open-auth" data-auth-mode="login">
+            Sign In
+          </button>
+          <button type="button" class="icon-btn mobile-menu-toggle" id="public-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div class="mobile-nav-drawer" id="public-mobile-nav" hidden>
+        <a href="#home" class="mobile-nav-link" data-nav="home">Home</a>
+        <a href="#catalog-preview" class="mobile-nav-link" data-nav="catalog">Catalog</a>
+        <a href="#genres-showcase" class="mobile-nav-link" data-nav="genres">Genres</a>
+        <a href="#about" class="mobile-nav-link" data-nav="about">About</a>
+        <a href="#contact" class="mobile-nav-link" data-nav="contact">Contact</a>
+        <div class="mobile-nav-actions">
+          <button type="button" class="btn btn-primary" data-action="open-auth" data-auth-mode="login">Login</button>
+          <button type="button" class="btn btn-secondary" data-action="open-auth" data-auth-mode="register">Register</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="home" class="hero-section">
+        <div class="hero-media">
+          <img
+            src="/src/assets/images/hero_library_hall_1798358285309.jpg"
+            alt="Grand contemporary public library hall with arched glass windows and illuminated bookshelves"
+            referrerpolicy="no-referrer"
+            class="hero-bg-img"
+            onerror="this.style.display='none'"
+          />
+          <div class="hero-scrim" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-content container">
+          <p class="hero-eyebrow">Digital Public Library &amp; Peer Book Exchange</p>
+          <h1 class="hero-title">Discover, Read, Share and Exchange Books.</h1>
+          <p class="hero-subtitle">
+            Browse a curated catalog of 100 essential titles across 10 disciplines, read authorized editions online, manage borrowing renewals, and exchange copies with fellow readers.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#catalog-preview" class="btn btn-primary btn-lg" data-action="explore-books">
+              Explore Books
+            </a>
+            <button type="button" class="btn btn-hero-outline btn-lg" data-action="open-auth" data-auth-mode="login">
+              Login
+            </button>
+            <button type="button" class="btn btn-hero-ghost btn-lg" data-action="open-auth" data-auth-mode="register">
+              Register Account
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Operational Utility Strip -->
+      <section class="utility-strip" aria-label="Library overview metrics">
+        <div class="container utility-grid">
+          <div class="utility-item">
+            <span class="utility-value tabular-nums" id="home-stat-total">100</span>
+            <span class="utility-label">Catalog Volumes</span>
+          </div>
+          <div class="utility-item">
+            <span class="utility-value tabular-nums">10</span>
+            <span class="utility-label">Curated Genres</span>
+          </div>
+          <div class="utility-item">
+            <span class="utility-value tabular-nums" id="home-stat-available">88</span>
+            <span class="utility-label">Available Now</span>
+          </div>
+          <div class="utility-item">
+            <span class="utility-value tabular-nums" id="home-stat-exchanges">3</span>
+            <span class="utility-label">Active Exchanges</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Genres Showcase -->
+      <section id="genres-showcase" class="section-band">
+        <div class="container">
+          <div class="section-heading-row">
+            <div>
+              <h2 class="section-title">Browse by Genre</h2>
+              <p class="section-desc">Ten balanced collections with ten essential works in every discipline.</p>
+            </div>
+            <button type="button" class="text-link" data-action="view-all-public-books">
+              View complete catalog
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+          <div class="genre-index-grid" id="public-genre-grid"></div>
+        </div>
+      </section>
+
+      <!-- Public Catalog Explorer (Search, Filter, Sort, Browse All 100) -->
+      <section id="catalog-preview" class="section-band section-alt">
+        <div class="container">
+          <div class="section-heading-row">
+            <div>
+              <h2 class="section-title">Library Collection</h2>
+              <p class="section-desc" id="public-catalog-count">Showing 100 of 100 catalog volumes.</p>
+            </div>
+          </div>
+
+          <div class="filter-toolbar" role="region" aria-label="Search and filter books">
+            <div class="search-field">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="public-search" placeholder="Search by title, author, genre, or ISBN..." aria-label="Search catalog" />
+            </div>
+
+            <select id="public-genre-filter" aria-label="Filter by genre">
+              <option value="ALL">All Genres (10)</option>
+            </select>
+
+            <select id="public-availability-filter" aria-label="Filter by availability">
+              <option value="ALL">All Statuses</option>
+              <option value="Available">Available</option>
+              <option value="Unavailable">Borrowed / Reserved</option>
+            </select>
+
+            <select id="public-sort" aria-label="Sort books">
+              <option value="catalog">Catalog Order (#1–100)</option>
+              <option value="title-asc">Title (A–Z)</option>
+              <option value="title-desc">Title (Z–A)</option>
+              <option value="author-asc">Author (A–Z)</option>
+              <option value="year-desc">Newest First</option>
+              <option value="year-asc">Oldest First</option>
+            </select>
+
+            <button type="button" class="btn btn-secondary btn-sm" id="public-reset-filters">Reset</button>
+          </div>
+
+          <div class="books-grid" id="public-books-grid"></div>
+
+          <div class="pagination-bar" id="public-pagination"></div>
+        </div>
+      </section>
+
+      <!-- About Us Section -->
+      <section id="about" class="section-band">
+        <div class="container about-split">
+          <div class="about-media-col">
+            <div class="aspect-frame aspect-4-3">
+              <img
+                src="/src/assets/images/about_reading_lounge_1798358284731.jpg"
+                alt="Sunlit university library reading room with hardcover books on a walnut desk"
+                referrerpolicy="no-referrer"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <p class="figure-caption">Main reading alcove — curated quiet study and digital lending desk.</p>
+          </div>
+          <div class="about-copy-col">
+            <h2 class="section-title">About BookBridge</h2>
+            <p class="prose-lead">
+              BookBridge brings the permanence of a public library together with the generosity of a reader-to-reader book exchange — built entirely as an interactive frontend web application.
+            </p>
+            <p class="prose-body">
+              Designed for academic communities and public readers, BookBridge keeps borrowing terms, renewal dates, and mandatory library return dates transparent for every transaction. Whenever two members exchange copies involving a library-held title, the desk automatically logs the return-to-library deadline alongside both participants' contact details.
+            </p>
+            <div class="about-pillars">
+              <div class="pillar-row">
+                <h3 class="pillar-title">01. Transparent Lending &amp; Renewals</h3>
+                <p class="pillar-text">Borrow for 14 or 21 days, request extensions with full borrower details, and track overdue alerts from one dashboard.</p>
+              </div>
+              <div class="pillar-row">
+                <h3 class="pillar-title">02. Verified Exchange Deadlines</h3>
+                <p class="pillar-text">Swap personal books or coordinate library exchanges with clear handover dates and mandatory return-to-library tracking.</p>
+              </div>
+              <div class="pillar-row">
+                <h3 class="pillar-title">03. Accessible Reading Mode</h3>
+                <p class="pillar-text">Read public-domain classics and authorized previews in Light, Dark Black, or Sepia mode with saved bookmarks and progress.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Exchange Highlight Band -->
+      <section class="section-band section-alt">
+        <div class="container about-split about-split-reverse">
+          <div class="about-copy-col">
+            <h2 class="section-title">Share Your Shelf With Fellow Readers</h2>
+            <p class="prose-body">
+              Registered members can upload personal books with title, author, genre, condition, and cover image, browse fellow readers' collections, and send structured exchange proposals. Every exchange keeps complete contact records and a scheduled return date to the central library desk.
+            </p>
+            <div class="cta-inline-group">
+              <button type="button" class="btn btn-purple" data-action="open-auth" data-auth-mode="register">
+                Join the Book Exchange
+              </button>
+              <button type="button" class="btn btn-secondary" data-action="open-auth" data-auth-mode="login">
+                Sign In to Continue
+              </button>
+            </div>
+          </div>
+          <div class="about-media-col">
+            <div class="aspect-frame aspect-4-3">
+              <img
+                src="/src/assets/images/exchange_community_shelf_1798358284216.jpg"
+                alt="Curated community exchange bookshelf lined with clothbound hardcover books in blue, slate, purple, and ivory"
+                referrerpolicy="no-referrer"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <p class="figure-caption">Community exchange shelf — peer-shared clothbound editions.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="section-band">
+        <div class="container contact-split">
+          <div class="contact-info">
+            <h2 class="section-title">Contact the Library Desk</h2>
+            <p class="prose-body">
+              Have a question about book renewals, exchange return dates, cataloging suggestions, or reader memberships? Send a note to our librarian team.
+            </p>
+            <dl class="contact-details">
+              <div>
+                <dt>Central Library Address</dt>
+                <dd>142 University Avenue, Academic Block B, Library Hall</dd>
+              </div>
+              <div>
+                <dt>Opening Hours</dt>
+                <dd>Monday – Saturday, 08:30 – 20:30 · Sundays 10:00 – 17:00</dd>
+              </div>
+              <div>
+                <dt>Circulation Email</dt>
+                <dd>desk@bookbridge.edu</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd class="tabular-nums">+91 80 4123 7890</dd>
+              </div>
+            </dl>
+          </div>
+
+          <form id="contact-form" class="card-surface contact-form" novalidate>
+            <h3 class="form-heading">Send a Message</h3>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="contact-name">Full Name</label>
+                <input type="text" id="contact-name" required placeholder="Ananya Rao" />
+              </div>
+              <div class="field">
+                <label for="contact-email">Email Address</label>
+                <input type="email" id="contact-email" required placeholder="you@example.com" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="contact-subject">Subject</label>
+              <select id="contact-subject">
+                <option value="General Inquiry">General Library Inquiry</option>
+                <option value="Renewal Support">Book Renewal &amp; Due Date Support</option>
+                <option value="Exchange Return">Exchange &amp; Library Return Date</option>
+                <option value="Catalog Suggestion">Suggest a New Book</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" rows="4" required placeholder="Write your message here..."></textarea>
+            </div>
+            <p class="form-feedback" id="contact-feedback" role="status"></p>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <span class="footer-brand">BookBridge</span>
+          <p class="footer-copy">Digital Public Library and Book Exchange · Frontend Academic Project</p>
+        </div>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#catalog-preview">Catalog</a>
+          <a href="#genres-showcase">Genres</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <button type="button" class="footer-link-btn" data-action="open-auth" data-auth-mode="login">Login</button>
+        </div>
+        <p class="footer-meta">© <span id="footer-year">2026</span> BookBridge Library System. Stored locally in browser LocalStorage.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       AUTHENTICATION VIEW (LOGIN & REGISTRATION)
+  ========================================================== -->
+  <div id="auth-shell" class="auth-shell" hidden>
+    <div class="auth-split">
+      <aside class="auth-media-pane">
+        <img
+          src="/src/assets/images/auth_library_atrium_1798358287038.jpg"
+          alt="Curved modern library atrium with oak bookshelves and deep twilight skylight"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        />
+        <div class="auth-media-scrim" aria-hidden="true"></div>
+        <div class="auth-media-copy">
+          <button type="button" class="auth-back-link" data-action="back-to-home">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Back to BookBridge
+          </button>
+          <div class="auth-media-bottom">
+            <p class="auth-brand-display">BookBridge</p>
+            <h2>One catalog for reading, borrowing, renewing, and sharing.</h2>
+            <p>Demo authentication runs locally in your browser using LocalStorage across Member, Librarian, and Administrator roles.</p>
+          </div>
+        </div>
+      </aside>
+
+      <main class="auth-form-pane">
+        <div class="auth-card">
+          <div class="segmented-tabs" role="tablist" aria-label="Authentication mode">
+            <button type="button" class="seg-tab active" role="tab" aria-selected="true" data-auth-tab="login">Login</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-auth-tab="register">Register</button>
+          </div>
+
+          <!-- LOGIN FORM -->
+          <form id="login-form" class="auth-form" novalidate>
+            <h1 class="auth-heading">Sign in to BookBridge</h1>
+            <p class="auth-sub">Enter your registered email or user ID, password, and role.</p>
+
+            <div class="field">
+              <label for="login-identifier">Email or User ID</label>
+              <input type="text" id="login-identifier" required placeholder="ananya.r@bookbridge.edu or MEM-1001" autocomplete="username" />
+            </div>
+
+            <div class="field">
+              <label for="login-role">Account Role</label>
+              <select id="login-role" required>
+                <option value="Member">Member</option>
+                <option value="Librarian">Librarian</option>
+                <option value="Administrator">Administrator</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="login-password">Password</label>
+              <div class="password-wrap">
+                <input type="password" id="login-password" required placeholder="Enter password" autocomplete="current-password" />
+                <button type="button" class="pw-toggle" data-toggle-pw="login-password" aria-label="Show password">Show</button>
+              </div>
+            </div>
+
+            <p class="form-error" id="login-error" role="alert"></p>
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+
+            <div class="demo-accounts-box">
+              <p class="demo-box-title">Sample Demo Accounts (click to autofill)</p>
+              <div class="demo-account-list">
+                <button type="button" class="demo-account-btn" data-demo-login="member">
+                  <span class="demo-role">Member</span>
+                  <span class="demo-creds tabular-nums">MEM-1001 · Member@123</span>
+                </button>
+                <button type="button" class="demo-account-btn" data-demo-login="librarian">
+                  <span class="demo-role">Librarian</span>
+                  <span class="demo-creds tabular-nums">LIB-2001 · Library@123</span>
+                </button>
+                <button type="button" class="demo-account-btn" data-demo-login="admin">
+                  <span class="demo-role">Administrator</span>
+                  <span class="demo-creds tabular-nums">ADM-3001 · Admin@123</span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- REGISTRATION FORM -->
+          <form id="register-form" class="auth-form" hidden novalidate>
+            <h1 class="auth-heading">Create your library account</h1>
+            <p class="auth-sub">Register to borrow books, request renewals, save reading progress, and join book exchanges.</p>
+
+            <div class="field">
+              <label for="reg-name">Full Name</label>
+              <input type="text" id="reg-name" required placeholder="Priya Sharma" />
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="reg-email">Email Address</label>
+                <input type="email" id="reg-email" required placeholder="priya@example.com" />
+              </div>
+              <div class="field">
+                <label for="reg-phone">Phone Number</label>
+                <input type="tel" id="reg-phone" required placeholder="9876543210" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="reg-userid">User ID</label>
+                <input type="text" id="reg-userid" required placeholder="MEM-1042" />
+              </div>
+              <div class="field">
+                <label for="reg-role">User Role</label>
+                <select id="reg-role" required>
+                  <option value="Member">Member</option>
+                  <option value="Librarian">Librarian</option>
+                  <option value="Administrator">Administrator</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="reg-password">Password</label>
+              <div class="password-wrap">
+                <input type="password" id="reg-password" required placeholder="Min. 6 characters" />
+                <button type="button" class="pw-toggle" data-toggle-pw="reg-password" aria-label="Show password">Show</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="reg-confirm">Confirm Password</label>
+              <div class="password-wrap">
+                <input type="password" id="reg-confirm" required placeholder="Re-enter password" />
+                <button type="button" class="pw-toggle" data-toggle-pw="reg-confirm" aria-label="Show password">Show</button>
+              </div>
+            </div>
+
+            <p class="form-error" id="register-error" role="alert"></p>
+            <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       AUTHENTICATED DASHBOARD WORKSPACE
+  ========================================================== -->
+  <div id="app-shell" class="app-shell" hidden>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <aside class="sidebar" id="app-sidebar" aria-label="Library workspace navigation">
+      <div class="sidebar-brand">
+        <a href="#" class="brand-mark" data-app-view="dashboard">BookBridge</a>
+        <button type="button" class="icon-btn sidebar-close-btn" id="sidebar-close-btn" aria-label="Close menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="side-link" data-app-view="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="side-link" data-app-view="books">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>All Books</span>
+        </button>
+        <button type="button" class="side-link" data-app-view="genres">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span>Genres</span>
+        </button>
+        <button type="button" class="side-link" data-app-view="reader-list">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Read Online</span>
+        </button>
+        <button type="button" class="side-link" data-app-view="borrowed">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span>My Borrowed Books</span>
+        </button>
+        <button type="button" class="side-link" data-app-view="exchange">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          <span>Book Exchange</span>
+        </button>
+        <button type="button" class="side-link" data-app-view="renewal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span>Renewal</span>
+        </button>
+        <button type="button" class="side-link" data-app-view="notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>Notifications</span>
+          <span class="nav-count tabular-nums" id="sidebar-notif-count" hidden>0</span>
+        </button>
+        <button type="button" class="side-link" data-app-view="profile">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>My Profile</span>
+        </button>
+
+        <div class="sidebar-divider" id="staff-nav-divider" hidden></div>
+        <button type="button" class="side-link" data-app-view="librarian" id="nav-librarian" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span>Librarian Desk</span>
+        </button>
+        <button type="button" class="side-link" data-app-view="admin" id="nav-admin" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Admin Console</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <span class="user-avatar-initial" id="sidebar-avatar">A</span>
+          <div class="sidebar-user-meta">
+            <span class="sidebar-user-name" id="sidebar-user-name">User</span>
+            <span class="sidebar-user-role" id="sidebar-user-role">Member</span>
+          </div>
+        </div>
+        <button type="button" class="side-link side-logout" id="logout-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="app-main-col">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-sidebar-btn" id="mobile-sidebar-btn" aria-label="Open navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="topbar-breadcrumb">
+            <span class="crumb-root">BookBridge</span>
+            <span class="crumb-sep">/</span>
+            <span class="crumb-current" id="topbar-view-title">Dashboard</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="topbar-user-id tabular-nums" id="topbar-user-id">MEM-1001</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="topbar-quick-home">Home Page</button>
+        </div>
+      </header>
+
+      <main class="app-viewport" id="app-viewport" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DIGITAL READING MODE OVERLAY
+  ========================================================== -->
+  <div id="reader-overlay" class="reader-overlay theme-light" role="dialog" aria-modal="true" aria-label="Digital Reading Mode" hidden>
+    <header class="reader-topbar">
+      <div class="reader-left">
+        <button type="button" class="reader-btn" id="reader-close-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Exit Reader
+        </button>
+        <div class="reader-title-group">
+          <span class="reader-book-title" id="reader-book-title">Book Title</span>
+          <span class="reader-book-author" id="reader-book-author">Author</span>
+        </div>
+      </div>
+
+      <div class="reader-controls">
+        <div class="reader-theme-group" role="group" aria-label="Reading theme">
+          <button type="button" class="reader-theme-btn active" data-reader-theme="light">Light</button>
+          <button type="button" class="reader-theme-btn" data-reader-theme="sepia">Sepia</button>
+          <button type="button" class="reader-theme-btn" data-reader-theme="dark">Dark</button>
+        </div>
+
+        <div class="reader-font-group" role="group" aria-label="Font size">
+          <button type="button" class="reader-btn reader-btn-sq" id="reader-font-dec" aria-label="Decrease font size">A−</button>
+          <span class="reader-font-val tabular-nums" id="reader-font-val">18px</span>
+          <button type="button" class="reader-btn reader-btn-sq" id="reader-font-inc" aria-label="Increase font size">A+</button>
+        </div>
+
+        <button type="button" class="reader-btn" id="reader-bookmark-btn" aria-label="Toggle bookmark">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span id="reader-bookmark-label">Bookmark</span>
+        </button>
+
+        <button type="button" class="reader-btn" id="reader-bookmarks-list-btn">Saved Marks</button>
+
+        <button type="button" class="reader-btn" id="reader-fullscreen-btn" aria-label="Toggle fullscreen">Fullscreen</button>
+      </div>
+    </header>
+
+    <div class="reader-progress-track">
+      <div class="reader-progress-fill" id="reader-progress-fill"></div>
+    </div>
+
+    <div class="reader-body-wrap">
+      <article class="reader-page" id="reader-page-content"></article>
+      <aside class="reader-bookmarks-drawer" id="reader-bookmarks-drawer" hidden>
+        <div class="drawer-head">
+          <h3>Saved Bookmarks</h3>
+          <button type="button" class="reader-btn reader-btn-sq" id="reader-bookmarks-close">×</button>
+        </div>
+        <div id="reader-bookmarks-items"></div>
+      </aside>
+    </div>
+
+    <footer class="reader-footer">
+      <button type="button" class="reader-btn" id="reader-prev-btn">← Previous Page</button>
+      <div class="reader-page-meta tabular-nums">
+        Page <span id="reader-page-num">1</span> of <span id="reader-page-total">6</span> · <span id="reader-progress-pct">17%</span>
+      </div>
+      <button type="button" class="reader-btn" id="reader-next-btn">Next Page →</button>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       UNIVERSAL MODAL DIALOG
+  ========================================================== -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Modal Title</h2>
+        <button type="button" class="icon-btn" id="modal-close-btn" aria-label="Close dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
